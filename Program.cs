@@ -1,4 +1,5 @@
 using LibraryStore.Data;
+using LibraryStore.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,9 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<MysqlDbContext>(options =>
     options.UseMySql(builder.Configuration.GetConnectionString("DefaultConnection"),
         ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("DefaultConnection"))));
+builder.Services.AddScoped<UsersService>();
+builder.Services.AddScoped<BooksService>();
+builder.Services.AddScoped<LoansService>();
 
 var app = builder.Build();
 
