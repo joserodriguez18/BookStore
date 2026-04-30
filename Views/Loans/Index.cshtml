@@ -1,0 +1,161 @@
+@model LibraryStore.Responses.ServiceResponse<IEnumerable<Loan>>
+
+@{
+    ViewData["Title"] = "Préstamos";
+}
+
+<div class="container py-5">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">📕 Gestión de Préstamos</h2>
+
+        <a asp-action="Create" class="btn btn-success px-4">
+            + Nuevo Préstamo
+        </a>
+    </div>
+
+    <!-- Alertas -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Tabla -->
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="ps-4">ID</th>
+                            <th>Usuario</th>
+                            <th>Libro</th>
+                            <th>Cantidad</th>
+                            <th>Inicio</th>
+                            <th>Fin</th>
+                            <th>Estado</th>
+                            <th class="text-center pe-4">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    @if (Model.Data != null && Model.Data.Any())
+                    {
+                        @foreach (var item in Model.Data)
+                        {
+                            var detail = item.LoanBooks.FirstOrDefault();
+
+                            <tr>
+                                <td class="ps-4 fw-semibold">@item.Id</td>
+
+                                <td>
+                                    @item.User.Name @item.User.Lastname
+                                </td>
+
+                                <td>
+                                    @(detail?.Book?.Title ?? "Sin libro")
+                                </td>
+
+                                <td>
+                                    @(detail?.Quantity ?? 0)
+                                </td>
+
+                                <td>
+                                    @item.DateStart
+                                </td>
+
+                                <td>
+                                    @item.DateEnd
+                                </td>
+
+                                <td>
+                                    @if (item.Status == "Activo")
+                                    {
+                                        <span class="badge bg-success">
+                                            Activo
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            Devuelto
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-center pe-4">
+
+                                    @if (item.Status == "Activo")
+                                    {
+                                        <form asp-action="Return"
+                                              method="post"
+                                              class="d-inline">
+
+                                            <input type="hidden" name="id" value="@item.Id" />
+
+                                            <button type="submit"
+                                                    class="btn btn-primary btn-sm"
+                                                    onclick="return confirm('¿Confirmar devolución?')">
+                                                ↩ Devolver
+                                            </button>
+                                        </form>
+                                    }
+
+                                    <form asp-action="Delete"
+                                          method="post"
+                                          class="d-inline">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm"
+                                                onclick="return confirm('¿Eliminar préstamo?')">
+                                            🗑 Eliminar
+                                        </button>
+
+                                    </form>
+
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8"
+                                class="text-center py-4 text-muted">
+                                No hay préstamos registrados.
+                            </td>
+                        </tr>
+                    }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

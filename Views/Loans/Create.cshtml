@@ -1,0 +1,137 @@
+@model LibraryStore.ViewModels.CreateLoanViewModel
+
+@{
+    ViewData["Title"] = "Crear Préstamo";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <!-- Header -->
+                <div class="card-header bg-dark text-white rounded-top-4 py-3">
+                    <h3 class="mb-0 text-center">
+                        📕 Registrar Préstamo
+                    </h3>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-4">
+
+                    <form asp-action="Create" method="post">
+
+                        <!-- Errores -->
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger">
+                        </div>
+
+                        <!-- Usuario -->
+                        <div class="mb-3">
+                            <label asp-for="UserId" class="form-label fw-semibold"></label>
+
+                            <select asp-for="UserId"
+                                    asp-items="ViewBag.Users"
+                                    class="form-select">
+                                <option value="0">Seleccione un usuario</option>
+                            </select>
+
+                            <span asp-validation-for="UserId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Libro -->
+                        <div class="mb-3">
+                            <label asp-for="BookId" class="form-label fw-semibold"></label>
+
+                            <select asp-for="BookId"
+                                    asp-items="ViewBag.Books"
+                                    class="form-select">
+                                <option value="0">Seleccione un libro</option>
+                            </select>
+
+                            <span asp-validation-for="BookId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Cantidad -->
+                        <div class="mb-3">
+                            <label asp-for="Quantity"
+                                   class="form-label fw-semibold">
+                                Cantidad
+                            </label>
+
+                            <input asp-for="Quantity"
+                                   type="number"
+                                   min="1"
+                                   class="form-control"
+                                   placeholder="Ingrese cantidad" />
+
+                            <span asp-validation-for="Quantity"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Fechas -->
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DateStart"
+                                       class="form-label fw-semibold">
+                                    Fecha Inicio
+                                </label>
+
+                                <input asp-for="DateStart"
+                                       type="date"
+                                       class="form-control" />
+
+                                <span asp-validation-for="DateStart"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="DateEnd"
+                                       class="form-label fw-semibold">
+                                    Fecha Fin
+                                </label>
+
+                                <input asp-for="DateEnd"
+                                       type="date"
+                                       class="form-control" />
+
+                                <span asp-validation-for="DateEnd"
+                                      class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-flex justify-content-between">
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary px-4">
+                                ← Volver
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-success px-4">
+                                Guardar Préstamo
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

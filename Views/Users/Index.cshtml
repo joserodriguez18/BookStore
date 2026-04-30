@@ -1,0 +1,97 @@
+@model LibraryStore.Responses.ServiceResponse<IEnumerable<User>>
+
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">👤 Gestión de Usuarios</h2>
+
+        <a asp-action="Create" class="btn btn-success">
+            + Nuevo Usuario
+        </a>
+    </div>
+
+    <!-- Alertas -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow border-0 rounded-4">
+
+        <div class="card-body">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Documento</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                @foreach (var item in Model.Data)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Name @item.Lastname</td>
+                        <td>@item.Dni</td>
+                        <td>@item.Phone</td>
+                        <td>@item.Email</td>
+
+                        <td class="text-center">
+
+                            <a asp-action="Edit"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <form asp-action="Delete"
+                                  method="post"
+                                  class="d-inline">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@item.Id" />
+
+                                <button class="btn btn-danger btn-sm"
+                                        onclick="return confirm('¿Eliminar usuario?')">
+                                    Eliminar
+                                </button>
+
+                            </form>
+
+                        </td>
+                    </tr>
+                }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

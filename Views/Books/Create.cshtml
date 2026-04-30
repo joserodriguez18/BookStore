@@ -1,0 +1,123 @@
+@model LibraryStore.Models.Book
+
+@{
+    ViewData["Title"] = "Crear Libro";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <!-- Header -->
+                <div class="card-header bg-primary text-white rounded-top-4 py-3">
+                    <h3 class="mb-0 text-center">
+                        📚 Registrar Libro
+                    </h3>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-4">
+
+                    <form asp-action="Create" method="post">
+
+                        <!-- Validaciones -->
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger">
+                        </div>
+
+                        <!-- ISBN -->
+                        <div class="mb-3">
+                            <label asp-for="Isbn"
+                                   class="form-label fw-semibold">
+                                ISBN
+                            </label>
+
+                            <input asp-for="Isbn"
+                                   class="form-control"
+                                   placeholder="Ingrese código ISBN" />
+
+                            <span asp-validation-for="Isbn"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Título -->
+                        <div class="mb-3">
+                            <label asp-for="Title"
+                                   class="form-label fw-semibold">
+                                Título
+                            </label>
+
+                            <input asp-for="Title"
+                                   class="form-control"
+                                   placeholder="Ingrese título del libro" />
+
+                            <span asp-validation-for="Title"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Autor -->
+                        <div class="mb-3">
+                            <label asp-for="Author"
+                                   class="form-label fw-semibold">
+                                Autor
+                            </label>
+
+                            <input asp-for="Author"
+                                   class="form-control"
+                                   placeholder="Ingrese autor" />
+
+                            <span asp-validation-for="Author"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Stock -->
+                        <div class="mb-4">
+                            <label asp-for="Stock"
+                                   class="form-label fw-semibold">
+                                Stock
+                            </label>
+
+                            <input asp-for="Stock"
+                                   type="number"
+                                   min="1"
+                                   class="form-control"
+                                   placeholder="Cantidad disponible" />
+
+                            <span asp-validation-for="Stock"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-flex justify-content-between">
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary px-4">
+                                ← Volver
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-success px-4">
+                                Guardar Libro
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

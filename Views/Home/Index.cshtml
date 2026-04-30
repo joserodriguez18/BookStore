@@ -2,7 +2,125 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- Topbar -->
+<div class="topbar py-3 px-2 d-flex justify-content-between align-items-center">
+
+    <button class="btn btn-outline-dark d-lg-none"
+            data-bs-toggle="collapse"
+            data-bs-target="#sidebarMenu">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <h4 class="mb-0 fw-bold">
+        Dashboard
+    </h4>
+
+    <span class="text-muted">
+        @DateTime.Now.ToString("dd/MM/yyyy")
+    </span>
+
+</div>
+
+<!-- Content -->
+<div class="py-4">
+
+    <!-- Welcome -->
+    <div class="p-4 mb-4 welcome-box shadow">
+        <h3 class="fw-bold">Bienvenido al Sistema de Librería</h3>
+        <p class="mb-0">
+            Gestiona usuarios, libros y préstamos de forma rápida y organizada.
+        </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card card-dashboard p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Usuarios</h6>
+                        <h2 class="fw-bold">120</h2>
+                    </div>
+
+                    <div class="icon-box bg-primary text-white">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card card-dashboard p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Libros</h6>
+                        <h2 class="fw-bold">340</h2>
+                    </div>
+
+                    <div class="icon-box bg-success text-white">
+                        <i class="bi bi-book-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card card-dashboard p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Préstamos</h6>
+                        <h2 class="fw-bold">58</h2>
+                    </div>
+
+                    <div class="icon-box bg-warning text-white">
+                        <i class="bi bi-journal-check"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mt-4 g-4">
+
+        <div class="col-md-6">
+            <div class="card card-dashboard p-4">
+                <h5 class="fw-bold mb-3">Accesos rápidos</h5>
+
+                <div class="d-grid gap-2">
+                    <a asp-controller="Users"
+                       asp-action="Create"
+                       class="btn btn-outline-primary">
+                        + Nuevo Usuario
+                    </a>
+
+                    <a asp-controller="Books"
+                       asp-action="Create"
+                       class="btn btn-outline-success">
+                        + Nuevo Libro
+                    </a>
+
+                    <a asp-controller="Loans"
+                       asp-action="Create"
+                       class="btn btn-outline-warning">
+                        + Nuevo Préstamo
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card card-dashboard p-4">
+                <h5 class="fw-bold mb-3">Estado General</h5>
+
+                <p class="mb-2">✔ Sistema operativo correctamente</p>
+                <p class="mb-2">✔ Base de datos conectada</p>
+                <p class="mb-0">✔ Interfaz administrativa activa</p>
+            </div>
+        </div>
+
+    </div>
+
 </div>

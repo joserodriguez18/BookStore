@@ -1,0 +1,69 @@
+@model LibraryStore.Models.User
+
+@{
+    ViewData["Title"] = "Editar Usuario";
+}
+
+<div class="card card-custom p-4">
+
+    <h3 class="fw-bold mb-4">
+        ✏️ Editar Usuario
+    </h3>
+
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Nombre</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Apellido</label>
+                <input asp-for="Lastname" class="form-control" />
+                <span asp-validation-for="Lastname" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">DNI</label>
+                <input asp-for="Dni" class="form-control" />
+                <span asp-validation-for="Dni" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Teléfono</label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+
+            <a asp-action="Index" class="btn btn-secondary">
+                ← Volver
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                💾 Guardar Cambios
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

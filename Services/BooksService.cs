@@ -27,6 +27,15 @@ public class BooksService
         var books = await _context.Books.AsNoTracking().ToListAsync();
         return ServiceResponse<IEnumerable<Book>>.Success(books);
     }
+    
+    // Obtener book por Id
+    public async Task<ServiceResponse<Book>> GetBookById(int id)
+    {
+        var book = await _context.Books.FindAsync(id);
+        if (book == null)
+            return ServiceResponse<Book>.Error("No existe el libro");
+        return ServiceResponse<Book>.Success(book);
+    }
 
     //Crear libro
     public async Task<ServiceResponse<Book>> CreateBook(Book bookCreate)

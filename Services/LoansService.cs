@@ -171,6 +171,10 @@ public class LoansService
             if (loan == null)
                 return ServiceResponse<Loan>
                     .Error("El préstamo no existe");
+            
+            if (loan.Status == "Activo")
+                return ServiceResponse<Loan>
+                    .Error("El préstamo está activo, no se puede eliminar");
 
             // Si no fue devuelto, regresar stock antes
             if (loan.Status != "Devuelto")

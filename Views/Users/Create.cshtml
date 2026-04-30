@@ -1,0 +1,129 @@
+@model LibraryStore.Models.User
+
+@{
+    ViewData["Title"] = "Crear Usuario";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-success text-white rounded-top-4 py-3">
+                    <h3 class="mb-0 text-center">
+                        👤 Registrar Usuario
+                    </h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-action="Create" method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger">
+                        </div>
+
+                        <!-- Nombre -->
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-semibold">
+                                Nombre
+                            </label>
+
+                            <input asp-for="Name"
+                                   class="form-control"
+                                   placeholder="Ingrese nombre" />
+
+                            <span asp-validation-for="Name"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Apellido -->
+                        <div class="mb-3">
+                            <label asp-for="Lastname" class="form-label fw-semibold">
+                                Apellido
+                            </label>
+
+                            <input asp-for="Lastname"
+                                   class="form-control"
+                                   placeholder="Ingrese apellido" />
+
+                            <span asp-validation-for="Lastname"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Documento -->
+                        <div class="mb-3">
+                            <label asp-for="Dni" class="form-label fw-semibold">
+                                Documento
+                            </label>
+
+                            <input asp-for="Dni"
+                                   class="form-control"
+                                   placeholder="Ingrese documento" />
+
+                            <span asp-validation-for="Dni"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Teléfono -->
+                        <div class="mb-3">
+                            <label asp-for="Phone" class="form-label fw-semibold">
+                                Teléfono
+                            </label>
+
+                            <input asp-for="Phone"
+                                   class="form-control"
+                                   placeholder="Ingrese teléfono" />
+
+                            <span asp-validation-for="Phone"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Correo -->
+                        <div class="mb-4">
+                            <label asp-for="Email" class="form-label fw-semibold">
+                                Correo Electrónico
+                            </label>
+
+                            <input asp-for="Email"
+                                   type="email"
+                                   class="form-control"
+                                   placeholder="Ingrese correo" />
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-flex justify-content-between">
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary px-4">
+                                ← Volver
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-success px-4">
+                                Guardar Usuario
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

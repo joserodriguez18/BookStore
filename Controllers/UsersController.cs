@@ -16,12 +16,12 @@ public class UsersController : Controller
     //LLenar tabla
     public async Task<ActionResult> Index()
     {
-        var users = await _usersService.GetAllUsers();
-        return View(users);
+        var response = await _usersService.GetAllUsers();
+        return View(response);
     }
 
     //Crear form usuario
-    public async Task<ActionResult> Create()
+    public ActionResult Create()
     {
         return View();
     }
